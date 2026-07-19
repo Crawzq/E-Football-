@@ -1,555 +1,581 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- İsim Endoria'dan Crawzq'a çevrildi -->
-    <title>Crawzq</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <title>Crawzq</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome 6 (Instagram simgesi için) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    /* ince kaydırma çubuğu */
+    .scrollbar-thin::-webkit-scrollbar { height: 4px; }
+    .scrollbar-thin::-webkit-scrollbar-track { background: #18181b; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 2px; }
+  </style>
 </head>
-<body class="bg-black text-white font-sans antialiased min-h-screen">
-    
-    <!-- Alan genişletildi: max-w-md yerine max-w-2xl yapıldı -->
-    <div class="max-w-2xl mx-auto min-h-screen flex flex-col border-x border-zinc-900 bg-zinc-950/30 relative">
-        
-        <!-- ÜST BİLGİ -->
-        <header class="sticky top-0 z-50 bg-black border-b border-zinc-900 p-4 flex justify-between items-center">
-            <h1 class="text-xl font-black tracking-widest uppercase cursor-pointer" onclick="switchTab('home')">CRAWZQ</h1>
-            <div id="auth-controls" class="flex items-center space-x-3"></div>
-        </header>
+<body class="bg-black text-white font-sans antialiased min-h-screen flex flex-col">
 
-        <!-- MENÜ -->
-        <nav class="flex overflow-x-auto border-b border-zinc-900 bg-black text-[10px] sm:text-xs font-bold uppercase tracking-widest shrink-0">
-            <button onclick="switchTab('home')" class="flex-1 py-3 px-2 hover:bg-zinc-900 transition">Ana Sayfa</button>
-            <button onclick="switchTab('listings')" class="flex-1 py-3 px-2 hover:bg-zinc-900 transition border-l border-zinc-900">İlanlar</button>
-            <button onclick="switchTab('vs-arena')" class="flex-1 py-3 px-2 hover:bg-zinc-900 transition border-l border-zinc-900">VS Arena</button>
-            <button onclick="switchTab('tournaments')" class="flex-1 py-3 px-2 hover:bg-zinc-900 transition border-l border-zinc-900">Turnuvalar</button>
-            <button id="admin-nav-btn" onclick="switchTab('admin-panel')" class="hidden flex-1 py-3 bg-white text-black hover:bg-zinc-200 transition border-l border-zinc-900">Admin</button>
-        </nav>
+  <!-- ÜST BİLGİ ve İÇERİK SARMALI -->
+  <div class="max-w-2xl mx-auto w-full flex-grow flex flex-col border-x border-zinc-900 bg-zinc-950/30 relative">
 
-        <!-- İÇERİK ALANI -->
-        <main class="flex-grow p-4 md:p-6 pb-24">
-            
-            <!-- ANA SAYFA -->
-            <div id="tab-home" class="tab-content space-y-6">
-                <div class="bg-zinc-950 border border-zinc-900 p-6 rounded-xl text-center">
-                    <h2 class="text-2xl font-black uppercase tracking-wider mb-2">CRAWZQ Piyasasına<br>Hoş Geldin</h2>
-                    <p class="text-zinc-400 text-xs">Hesap alım satımı, meydan okumalar ve dev turnuvalar.</p>
-                </div>
-                <div class="grid grid-cols-3 gap-3">
-                    <div class="bg-zinc-950 border border-zinc-900 p-4 rounded-xl text-center">
-                        <span class="block text-2xl font-black text-white" id="stat-users">0</span>
-                        <span class="text-[9px] text-zinc-500 uppercase tracking-widest">Oyuncu</span>
-                    </div>
-                    <div class="bg-zinc-950 border border-zinc-900 p-4 rounded-xl text-center">
-                        <span class="block text-2xl font-black text-white" id="stat-listings">0</span>
-                        <span class="text-[9px] text-zinc-500 uppercase tracking-widest">İlan</span>
-                    </div>
-                    <div class="bg-zinc-950 border border-zinc-900 p-4 rounded-xl text-center">
-                        <span class="block text-2xl font-black text-white" id="stat-tournaments">0</span>
-                        <span class="text-[9px] text-zinc-500 uppercase tracking-widest">Turnuva</span>
-                    </div>
-                </div>
-            </div>
+    <!-- HEADER -->
+    <header class="sticky top-0 z-50 bg-black border-b border-zinc-900 px-5 py-4 flex justify-between items-center">
+      <h1 class="text-xl font-black tracking-[0.2em] uppercase cursor-pointer select-none" onclick="switchTab('home')">CRAWZQ</h1>
+      <div id="auth-controls" class="flex items-center gap-3"></div>
+    </header>
 
-            <!-- GİRİŞ / KAYIT -->
-            <div id="tab-auth" class="tab-content hidden max-w-sm mx-auto mt-10">
-                <div class="flex mb-6 text-sm font-bold uppercase tracking-wider">
-                    <button id="btn-auth-login" onclick="toggleAuthTab('login')" class="w-1/2 pb-3 text-white border-b-2 border-white transition">Giriş Yap</button>
-                    <button id="btn-auth-register" onclick="toggleAuthTab('register')" class="w-1/2 pb-3 text-zinc-500 transition">Kayıt Ol</button>
-                </div>
+    <!-- NAVİGASYON -->
+    <nav class="flex overflow-x-auto scrollbar-thin border-b border-zinc-900 bg-black text-[10px] sm:text-xs font-bold uppercase tracking-widest shrink-0 divide-x divide-zinc-900">
+      <button onclick="switchTab('home')" class="flex-1 min-w-[80px] py-3 px-2 hover:bg-zinc-900 transition-colors duration-200">Ana Sayfa</button>
+      <button onclick="switchTab('listings')" class="flex-1 min-w-[80px] py-3 px-2 hover:bg-zinc-900 transition-colors duration-200">İlanlar</button>
+      <button onclick="switchTab('vs-arena')" class="flex-1 min-w-[80px] py-3 px-2 hover:bg-zinc-900 transition-colors duration-200">VS Arena</button>
+      <button onclick="switchTab('tournaments')" class="flex-1 min-w-[80px] py-3 px-2 hover:bg-zinc-900 transition-colors duration-200">Turnuvalar</button>
+      <button id="admin-nav-btn" onclick="switchTab('admin-panel')" class="hidden flex-1 min-w-[80px] py-3 px-2 bg-white text-black hover:bg-zinc-200 transition-colors duration-200">Admin</button>
+    </nav>
 
-                <form id="login-form" class="space-y-4" onsubmit="handleLogin(event)">
-                    <input type="text" id="login-username" placeholder="Kullanıcı Adı" required class="w-full bg-zinc-900 text-white p-3 rounded text-sm focus:outline-none focus:border-zinc-500 border border-zinc-800">
-                    <input type="password" id="login-password" placeholder="Şifre" required class="w-full bg-zinc-900 text-white p-3 rounded text-sm focus:outline-none focus:border-zinc-500 border border-zinc-800">
-                    <button type="submit" class="w-full bg-white text-black font-black uppercase tracking-wider p-3 rounded mt-2 hover:bg-zinc-200 transition">Giriş Yap</button>
-                </form>
+    <!-- ANA İÇERİK -->
+    <main class="flex-grow p-4 md:p-6 pb-24">
 
-                <form id="register-form" class="space-y-4 hidden" onsubmit="handleRegister(event)">
-                    <input type="text" id="register-username" placeholder="Belirlediğin Kullanıcı Adı" required class="w-full bg-zinc-900 text-white p-3 rounded text-sm focus:outline-none focus:border-zinc-500 border border-zinc-800">
-                    <input type="password" id="register-password" placeholder="Şifre Oluştur" required class="w-full bg-zinc-900 text-white p-3 rounded text-sm focus:outline-none focus:border-zinc-500 border border-zinc-800">
-                    <button type="submit" class="w-full bg-white text-black font-black uppercase tracking-wider p-3 rounded mt-2 hover:bg-zinc-200 transition">Kayıt Ol</button>
-                </form>
-            </div>
-
-            <!-- İLANLAR -->
-            <div id="tab-listings" class="tab-content hidden space-y-6">
-                <div class="bg-zinc-950 border border-zinc-900 p-5 rounded-xl">
-                    <h3 class="font-black uppercase tracking-wider text-sm mb-4">Yeni İlan Ekle</h3>
-                    <form id="add-listing-form" onsubmit="handleCreateListing(event)" class="space-y-3">
-                        <div class="grid grid-cols-2 gap-3">
-                            <input type="text" id="list-title" placeholder="İlan Başlığı" required class="col-span-2 bg-zinc-900 text-white text-xs border border-zinc-800 p-3 rounded focus:outline-none focus:border-zinc-500">
-                            <select id="list-category" class="bg-zinc-900 text-white text-xs border border-zinc-800 p-3 rounded focus:outline-none focus:border-zinc-500 uppercase tracking-wider">
-                                <option value="Hesap">Hesap</option>
-                                <option value="İtem">Oyun İçi Eşya</option>
-                                <option value="Hizmet">Hizmet (Boost vb.)</option>
-                            </select>
-                            <input type="number" id="list-price" placeholder="Fiyat (TL)" required class="bg-zinc-900 text-white text-xs border border-zinc-800 p-3 rounded focus:outline-none focus:border-zinc-500">
-                        </div>
-                        <input type="text" id="list-contact" placeholder="İletişim (Tel veya DC)" required class="w-full bg-zinc-900 text-white text-xs border border-zinc-800 p-3 rounded focus:outline-none focus:border-zinc-500">
-                        <div class="border border-zinc-800 p-3 rounded bg-zinc-900 flex items-center justify-between">
-                            <span class="text-xs text-zinc-400">Görsel (İsteğe Bağlı):</span>
-                            <input type="file" id="list-image" accept="image/*" class="text-[10px] text-zinc-400 file:mr-2 file:py-1 file:px-2 file:border-0 file:bg-white file:text-black file:font-bold file:rounded">
-                        </div>
-                        <button type="submit" class="w-full bg-white text-black font-black text-xs uppercase tracking-wider p-3 rounded hover:bg-zinc-200 transition">İlanı Paylaş</button>
-                    </form>
-                </div>
-                <div id="listings-container" class="grid sm:grid-cols-2 gap-4"></div>
-            </div>
-
-            <!-- VS ARENA -->
-            <div id="tab-vs-arena" class="tab-content hidden space-y-6">
-                <button onclick="openVsModal()" class="w-full bg-white text-black font-black uppercase tracking-widest py-4 rounded-xl hover:bg-zinc-200 transition text-sm">⚔️ Meydan Oku ⚔️</button>
-                <div id="vs-container" class="space-y-4"></div>
-            </div>
-
-            <!-- TURNUVALAR -->
-            <div id="tab-tournaments" class="tab-content hidden space-y-6">
-                <div id="tournaments-container" class="space-y-4"></div>
-            </div>
-
-            <!-- ADMIN PANEL -->
-            <div id="tab-admin-panel" class="tab-content hidden space-y-8">
-                <!-- Turnuva Oluştur -->
-                <div class="bg-zinc-950 border border-zinc-900 p-6 rounded-xl space-y-4">
-                    <h3 class="font-black uppercase tracking-wider text-sm border-b border-zinc-900 pb-3">Turnuva Başlat</h3>
-                    <form onsubmit="handleCreateTournament(event)" class="space-y-3">
-                        <input type="text" id="tour-title" placeholder="Turnuva Adı (Örn: Hafta Sonu Kapışması)" required class="w-full bg-zinc-900 text-white text-xs border border-zinc-800 p-3 rounded focus:outline-none focus:border-zinc-500">
-                        
-                        <!-- TURNUVA TÜRÜ SEÇİMİ EKLENDİ -->
-                        <select id="tour-type" class="w-full bg-zinc-900 text-white text-xs border border-zinc-800 p-3 rounded focus:outline-none focus:border-zinc-500 uppercase tracking-wider">
-                            <option value="1v1">1v1 Turnuvası</option>
-                            <option value="2v2">2v2 Turnuvası</option>
-                            <option value="3v3">3v3 Turnuvası</option>
-                            <option value="Genel">Genel Etkinlik</option>
-                        </select>
-
-                        <textarea id="tour-details" rows="3" placeholder="Ödül ve Kurallar..." required class="w-full bg-zinc-900 text-white text-xs border border-zinc-800 p-3 rounded focus:outline-none focus:border-zinc-500"></textarea>
-                        <button type="submit" class="w-full bg-white text-black font-black text-xs uppercase tracking-wider p-3 rounded hover:bg-zinc-200 transition">Turnuvayı Yayınla</button>
-                    </form>
-                </div>
-                <!-- Kullanıcı Yönetimi -->
-                <div class="bg-zinc-950 border border-zinc-900 p-6 rounded-xl space-y-4">
-                    <h3 class="font-black uppercase tracking-wider text-sm border-b border-zinc-900 pb-3">Kullanıcı Yönetimi</h3>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left text-xs">
-                            <thead class="text-[10px] text-zinc-500 uppercase tracking-widest border-b border-zinc-900">
-                                <tr>
-                                    <th class="px-4 py-3">Kullanıcı</th>
-                                    <th class="px-4 py-3">Durum</th>
-                                    <th class="px-4 py-3 text-right">İşlem</th>
-                                </tr>
-                            </thead>
-                            <tbody id="admin-users-table"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-        </main>
-    </div>
-
-    <!-- VS MODAL -->
-    <div id="vs-modal" class="hidden fixed inset-0 bg-black/90 flex items-center justify-center z-50 p-4">
-        <div class="bg-zinc-950 border border-zinc-800 p-6 rounded-xl w-full max-w-sm">
-            <h3 class="text-white font-black uppercase mb-4 tracking-wider">Kılıcını Çek</h3>
-            <textarea id="vs-details" class="w-full bg-zinc-900 border border-zinc-800 text-white p-3 rounded text-xs mb-4 focus:outline-none" rows="3" placeholder="Şartları veya kuralları yaz... (örn: Sadece elmas kılıç, pot yasak)"></textarea>
-            <div class="flex space-x-2">
-                <button onclick="handleCreateVs()" class="flex-1 bg-white text-black font-bold uppercase text-xs py-2 rounded">Meydan Oku</button>
-                <button onclick="closeVsModal()" class="flex-1 bg-zinc-800 text-white font-bold uppercase text-xs py-2 rounded">İptal</button>
-            </div>
+      <!-- ANA SAYFA -->
+      <div id="tab-home" class="tab-content space-y-6">
+        <div class="bg-zinc-950 border border-zinc-900 p-6 rounded-xl text-center">
+          <h2 class="text-2xl font-black uppercase tracking-wider mb-2">CRAWZQ Piyasasına<br>Hoş Geldiniz</h2>
+          <p class="text-zinc-400 text-xs">Hesap alım satımı, meydan okumalar ve dev turnuvalar.</p>
         </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="bg-zinc-950 border border-zinc-900 p-4 rounded-xl text-center">
+            <span class="block text-2xl font-black text-white" id="stat-users">0</span>
+            <span class="text-[9px] text-zinc-500 uppercase tracking-widest">Oyuncu</span>
+          </div>
+          <div class="bg-zinc-950 border border-zinc-900 p-4 rounded-xl text-center">
+            <span class="block text-2xl font-black text-white" id="stat-listings">0</span>
+            <span class="text-[9px] text-zinc-500 uppercase tracking-widest">İlan</span>
+          </div>
+          <div class="bg-zinc-950 border border-zinc-900 p-4 rounded-xl text-center">
+            <span class="block text-2xl font-black text-white" id="stat-tournaments">0</span>
+            <span class="text-[9px] text-zinc-500 uppercase tracking-widest">Turnuva</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- GİRİŞ / KAYIT -->
+      <div id="tab-auth" class="tab-content hidden max-w-sm mx-auto mt-10">
+        <div class="flex mb-6 text-sm font-bold uppercase tracking-wider">
+          <button id="btn-auth-login" onclick="toggleAuthTab('login')" class="w-1/2 pb-3 text-white border-b-2 border-white transition-colors duration-200">Oturum Aç</button>
+          <button id="btn-auth-register" onclick="toggleAuthTab('register')" class="w-1/2 pb-3 text-zinc-500 transition-colors duration-200">Kaydol</button>
+        </div>
+
+        <form id="login-form" class="space-y-4" onsubmit="handleLogin(event)">
+          <input type="text" id="login-username" placeholder="Kullanıcı Adı" required class="w-full bg-zinc-900 text-white p-3 rounded text-sm focus:outline-none focus:ring-1 focus:ring-zinc-500 border border-zinc-800" />
+          <input type="password" id="login-password" placeholder="Şifre" required class="w-full bg-zinc-900 text-white p-3 rounded text-sm focus:outline-none focus:ring-1 focus:ring-zinc-500 border border-zinc-800" />
+          <button type="submit" class="w-full bg-white text-black font-black uppercase tracking-wider p-3 rounded mt-2 hover:bg-zinc-200 transition-colors duration-200">Oturum Aç</button>
+        </form>
+
+        <form id="register-form" class="space-y-4 hidden" onsubmit="handleRegister(event)">
+          <input type="text" id="register-username" placeholder="Kullanıcı Adı Belirle" required class="w-full bg-zinc-900 text-white p-3 rounded text-sm focus:outline-none focus:ring-1 focus:ring-zinc-500 border border-zinc-800" />
+          <input type="password" id="register-password" placeholder="Şifre Oluştur" required class="w-full bg-zinc-900 text-white p-3 rounded text-sm focus:outline-none focus:ring-1 focus:ring-zinc-500 border border-zinc-800" />
+          <button type="submit" class="w-full bg-white text-black font-black uppercase tracking-wider p-3 rounded mt-2 hover:bg-zinc-200 transition-colors duration-200">Kaydol</button>
+        </form>
+      </div>
+
+      <!-- İLANLAR -->
+      <div id="tab-listings" class="tab-content hidden space-y-6">
+        <div class="bg-zinc-950 border border-zinc-900 p-5 rounded-xl">
+          <h3 class="font-black uppercase tracking-wider text-sm mb-4">Yeni İlan Ekle</h3>
+          <form id="add-listing-form" onsubmit="handleCreateListing(event)" class="space-y-3">
+            <div class="grid grid-cols-2 gap-3">
+              <input type="text" id="list-title" placeholder="İlan Başlığı" required class="col-span-2 bg-zinc-900 text-white text-xs border border-zinc-800 p-3 rounded focus:outline-none focus:ring-1 focus:ring-zinc-500" />
+              <select id="list-category" class="bg-zinc-900 text-white text-xs border border-zinc-800 p-3 rounded focus:outline-none focus:ring-1 focus:ring-zinc-500 uppercase tracking-wider">
+                <option value="Hesap">Hesap</option>
+                <option value="İtem">Oyun İçi Eşya</option>
+                <option value="Hizmet">Hizmet (Boost vb.)</option>
+              </select>
+              <input type="number" id="list-price" placeholder="Fiyat (TL)" required class="bg-zinc-900 text-white text-xs border border-zinc-800 p-3 rounded focus:outline-none focus:ring-1 focus:ring-zinc-500" />
+            </div>
+            <input type="text" id="list-contact" placeholder="İletişim (Telefon veya Discord)" required class="w-full bg-zinc-900 text-white text-xs border border-zinc-800 p-3 rounded focus:outline-none focus:ring-1 focus:ring-zinc-500" />
+            <div class="border border-zinc-800 p-3 rounded bg-zinc-900 flex items-center justify-between">
+              <span class="text-xs text-zinc-400">Görsel (İsteğe Bağlı):</span>
+              <input type="file" id="list-image" accept="image/*" class="text-[10px] text-zinc-400 file:mr-2 file:py-1 file:px-2 file:border-0 file:bg-white file:text-black file:font-bold file:rounded cursor-pointer" />
+            </div>
+            <button type="submit" class="w-full bg-white text-black font-black text-xs uppercase tracking-wider p-3 rounded hover:bg-zinc-200 transition-colors duration-200">İlanı Paylaş</button>
+          </form>
+        </div>
+        <div id="listings-container" class="grid sm:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- VS ARENA -->
+      <div id="tab-vs-arena" class="tab-content hidden space-y-6">
+        <button onclick="openVsModal()" class="w-full bg-white text-black font-black uppercase tracking-widest py-4 rounded-xl hover:bg-zinc-200 transition-colors duration-200 text-sm">⚔️ Meydan Oku ⚔️</button>
+        <div id="vs-container" class="space-y-4"></div>
+      </div>
+
+      <!-- TURNUVALAR -->
+      <div id="tab-tournaments" class="tab-content hidden space-y-6">
+        <div id="tournaments-container" class="space-y-4"></div>
+      </div>
+
+      <!-- ADMIN PANEL -->
+      <div id="tab-admin-panel" class="tab-content hidden space-y-8">
+        <div class="bg-zinc-950 border border-zinc-900 p-6 rounded-xl space-y-4">
+          <h3 class="font-black uppercase tracking-wider text-sm border-b border-zinc-900 pb-3">Turnuva Başlat</h3>
+          <form onsubmit="handleCreateTournament(event)" class="space-y-3">
+            <input type="text" id="tour-title" placeholder="Turnuva Adı (Örn: Hafta Sonu Kapışması)" required class="w-full bg-zinc-900 text-white text-xs border border-zinc-800 p-3 rounded focus:outline-none focus:ring-1 focus:ring-zinc-500" />
+            <select id="tour-type" class="w-full bg-zinc-900 text-white text-xs border border-zinc-800 p-3 rounded focus:outline-none focus:ring-1 focus:ring-zinc-500 uppercase tracking-wider">
+              <option value="1v1">1v1 Turnuvası</option>
+              <option value="2v2">2v2 Turnuvası</option>
+              <option value="3v3">3v3 Turnuvası</option>
+              <option value="Genel">Genel Etkinlik</option>
+            </select>
+            <textarea id="tour-details" rows="3" placeholder="Ödül ve kurallar..." required class="w-full bg-zinc-900 text-white text-xs border border-zinc-800 p-3 rounded focus:outline-none focus:ring-1 focus:ring-zinc-500"></textarea>
+            <button type="submit" class="w-full bg-white text-black font-black text-xs uppercase tracking-wider p-3 rounded hover:bg-zinc-200 transition-colors duration-200">Turnuvayı Yayınla</button>
+          </form>
+        </div>
+        <div class="bg-zinc-950 border border-zinc-900 p-6 rounded-xl space-y-4">
+          <h3 class="font-black uppercase tracking-wider text-sm border-b border-zinc-900 pb-3">Kullanıcı Yönetimi</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="text-[10px] text-zinc-500 uppercase tracking-widest border-b border-zinc-900">
+                <tr>
+                  <th class="px-4 py-3">Kullanıcı</th>
+                  <th class="px-4 py-3">Durum</th>
+                  <th class="px-4 py-3 text-right">İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-zinc-900 bg-black px-5 py-6 space-y-3 shrink-0">
+      <div class="text-center text-[10px] text-zinc-500 uppercase tracking-widest">
+        &copy; <span class="font-bold text-zinc-400">Zyven</span> – Tüm hakları saklıdır.
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-zinc-400">
+        <!-- Instagram: recepdgn1_ -->
+        <a href="https://instagram.com/recepdgn1_" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-white transition-colors duration-200">
+          <i class="fab fa-instagram text-base"></i>
+          <span class="font-medium">recepdgn1_</span>
+        </a>
+        <span class="text-zinc-700 select-none">|</span>
+        <!-- Developer Instagram: zyven_officall -->
+        <a href="https://instagram.com/zyven_officall" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-white transition-colors duration-200">
+          <i class="fab fa-instagram text-base"></i>
+          <span class="font-medium">Developer: zyven_officall</span>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- VS MODAL -->
+  <div id="vs-modal" class="hidden fixed inset-0 bg-black/90 flex items-center justify-center z-50 p-4">
+    <div class="bg-zinc-950 border border-zinc-800 p-6 rounded-xl w-full max-w-sm">
+      <h3 class="text-white font-black uppercase mb-4 tracking-wider">Meydan Okuma Başlat</h3>
+      <textarea id="vs-details" class="w-full bg-zinc-900 border border-zinc-800 text-white p-3 rounded text-xs mb-4 focus:outline-none focus:ring-1 focus:ring-zinc-500" rows="3" placeholder="Şartları veya kuralları yazın... (örn: Sadece elmas kılıç, iksir yasak)"></textarea>
+      <div class="flex gap-2">
+        <button onclick="handleCreateVs()" class="flex-1 bg-white text-black font-bold uppercase text-xs py-2 rounded hover:bg-zinc-200 transition-colors duration-200">Meydan Oku</button>
+        <button onclick="closeVsModal()" class="flex-1 bg-zinc-800 text-white font-bold uppercase text-xs py-2 rounded hover:bg-zinc-700 transition-colors duration-200">İptal</button>
+      </div>
     </div>
+  </div>
 
-    <script>
-        // --- VERİTABANI (Local Storage) ---
-        let users = JSON.parse(localStorage.getItem('crawzq_users')) || [];
-        let listings = JSON.parse(localStorage.getItem('crawzq_listings')) || [];
-        let vsChallenges = JSON.parse(localStorage.getItem('crawzq_vs')) || [];
-        let tournaments = JSON.parse(localStorage.getItem('crawzq_tournaments')) || [];
-        let loggedInUser = JSON.parse(localStorage.getItem('crawzq_logged_in')) || null;
+  <script>
+    (function() {
+      // ---------- VERİTABANI ----------
+      let users = JSON.parse(localStorage.getItem('crawzq_users')) || [];
+      let listings = JSON.parse(localStorage.getItem('crawzq_listings')) || [];
+      let vsChallenges = JSON.parse(localStorage.getItem('crawzq_vs')) || [];
+      let tournaments = JSON.parse(localStorage.getItem('crawzq_tournaments')) || [];
+      let loggedInUser = JSON.parse(localStorage.getItem('crawzq_logged_in')) || null;
 
-        function syncDB() {
-            localStorage.setItem('crawzq_users', JSON.stringify(users));
-            localStorage.setItem('crawzq_listings', JSON.stringify(listings));
-            localStorage.setItem('crawzq_vs', JSON.stringify(vsChallenges));
-            localStorage.setItem('crawzq_tournaments', JSON.stringify(tournaments));
-            localStorage.setItem('crawzq_logged_in', JSON.stringify(loggedInUser));
+      function syncDB() {
+        localStorage.setItem('crawzq_users', JSON.stringify(users));
+        localStorage.setItem('crawzq_listings', JSON.stringify(listings));
+        localStorage.setItem('crawzq_vs', JSON.stringify(vsChallenges));
+        localStorage.setItem('crawzq_tournaments', JSON.stringify(tournaments));
+        localStorage.setItem('crawzq_logged_in', JSON.stringify(loggedInUser));
+      }
+
+      // Admin hesabı yoksa oluştur (şifre: recep1212C)
+      if (!users.some(u => u.username.toLowerCase() === 'crawzq')) {
+        users.push({ username: 'Crawzq', password: 'recep1212C', isAdmin: true, isBanned: false });
+        syncDB();
+      }
+
+      // ---------- TAB GEÇİŞLERİ ----------
+      function switchTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+        const target = document.getElementById('tab-' + tabId);
+        if (target) target.classList.remove('hidden');
+
+        if (tabId === 'listings') renderListings();
+        if (tabId === 'vs-arena') renderVS();
+        if (tabId === 'tournaments') renderTournaments();
+        if (tabId === 'admin-panel') renderAdminPanel();
+        if (tabId === 'home') updateStats();
+      }
+
+      // ---------- AUTH İŞLEMLERİ ----------
+      function toggleAuthTab(type) {
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const btnLogin = document.getElementById('btn-auth-login');
+        const btnRegister = document.getElementById('btn-auth-register');
+
+        if (type === 'login') {
+          loginForm.classList.remove('hidden');
+          registerForm.classList.add('hidden');
+          btnLogin.className = "w-1/2 pb-3 text-white border-b-2 border-white transition-colors duration-200";
+          btnRegister.className = "w-1/2 pb-3 text-zinc-500 transition-colors duration-200";
+        } else {
+          loginForm.classList.add('hidden');
+          registerForm.classList.remove('hidden');
+          btnLogin.className = "w-1/2 pb-3 text-zinc-500 transition-colors duration-200";
+          btnRegister.className = "w-1/2 pb-3 text-white border-b-2 border-white transition-colors duration-200";
+        }
+      }
+
+      function handleLogin(e) {
+        e.preventDefault();
+        const userVal = document.getElementById('login-username').value.trim();
+        const passVal = document.getElementById('login-password').value;
+        const foundUser = users.find(u => u.username.toLowerCase() === userVal.toLowerCase() && u.password === passVal);
+
+        if (!foundUser) {
+          alert('Kullanıcı adı veya şifre hatalı!');
+          return;
+        }
+        if (foundUser.isBanned) {
+          alert('Hesabınız yasaklanmıştır. Yönetici ile iletişime geçin.');
+          return;
+        }
+        loggedInUser = foundUser;
+        syncDB();
+        updateAuthHeader();
+        document.getElementById('login-form').reset();
+        switchTab('home');
+      }
+
+      function handleRegister(e) {
+        e.preventDefault();
+        const userVal = document.getElementById('register-username').value.trim();
+        const passVal = document.getElementById('register-password').value;
+
+        if (userVal.toLowerCase() === 'crawzq') {
+          alert('Bu kullanıcı adı sistem tarafından korunmaktadır.');
+          return;
+        }
+        if (users.some(u => u.username.toLowerCase() === userVal.toLowerCase())) {
+          alert('Bu kullanıcı adı zaten alınmış.');
+          return;
+        }
+        const newUser = { username: userVal, password: passVal, isAdmin: false, isBanned: false };
+        users.push(newUser);
+        loggedInUser = newUser;
+        syncDB();
+        updateAuthHeader();
+        document.getElementById('register-form').reset();
+        switchTab('home');
+      }
+
+      function handleLogout() {
+        loggedInUser = null;
+        syncDB();
+        updateAuthHeader();
+        switchTab('home');
+      }
+
+      function updateAuthHeader() {
+        const container = document.getElementById('auth-controls');
+        const adminBtn = document.getElementById('admin-nav-btn');
+        if (loggedInUser) {
+          container.innerHTML = `
+            <span class="text-[10px] sm:text-xs font-bold text-zinc-300 uppercase tracking-wider">👋 ${loggedInUser.username}</span>
+            <button onclick="handleLogout()" class="border border-zinc-700 hover:bg-zinc-900 text-white text-[9px] font-bold uppercase px-3 py-1.5 rounded transition-colors duration-200 tracking-wider">Çıkış</button>
+          `;
+          adminBtn.classList.toggle('hidden', loggedInUser.username.toLowerCase() !== 'crawzq');
+        } else {
+          container.innerHTML = `
+            <button onclick="switchTab('auth'); toggleAuthTab('login');" class="text-zinc-400 hover:text-white text-[10px] font-bold uppercase tracking-widest transition-colors duration-200">Oturum Aç</button>
+            <button onclick="switchTab('auth'); toggleAuthTab('register');" class="bg-white hover:bg-zinc-200 text-black text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded transition-colors duration-200">Kaydol</button>
+          `;
+          adminBtn.classList.add('hidden');
+        }
+      }
+
+      // ---------- İLAN SİSTEMİ ----------
+      function handleCreateListing(e) {
+        e.preventDefault();
+        if (!loggedInUser) {
+          alert('İlan eklemek için oturum açmalısınız.');
+          switchTab('auth');
+          return;
+        }
+        const title = document.getElementById('list-title').value.trim();
+        const category = document.getElementById('list-category').value;
+        const price = document.getElementById('list-price').value;
+        const contact = document.getElementById('list-contact').value.trim();
+        const fileInput = document.getElementById('list-image');
+        const defaultImage = 'https://images.unsplash.com/photo-1612287230202-1bf1d85d1bdf?w=500&auto=format&fit=crop&q=60';
+
+        const finalize = (imgSrc) => {
+          listings.push({ id: Date.now(), title, category, price, contact, owner: loggedInUser.username, image: imgSrc });
+          syncDB();
+          alert('İlan başarıyla eklendi.');
+          document.getElementById('add-listing-form').reset();
+          renderListings();
+        };
+
+        if (fileInput.files && fileInput.files[0]) {
+          const reader = new FileReader();
+          reader.onload = (evt) => finalize(evt.target.result);
+                      reader.readAsDataURL(fileInput.files[0]);
+          } else {
+            finalize(defaultImage);
+          }
         }
 
-        // Crawzq admin hesabı yoksa oluştur
-        if (!users.some(u => u.username.toLowerCase() === 'crawzq')) {
-            users.push({ username: 'Crawzq', password: '123', isAdmin: true, isBanned: false });
+        function deleteListing(id) {
+          const listing = listings.find(l => l.id === id);
+          if (!listing) return;
+          if (!loggedInUser || (loggedInUser.username !== listing.owner && !loggedInUser.isAdmin)) {
+            alert('Bu ilanı silme yetkiniz bulunmuyor.');
+            return;
+          }
+          if (confirm('Bu ilanı silmek istediğinize emin misiniz?')) {
+            listings = listings.filter(l => l.id !== id);
             syncDB();
-        }
-
-        // --- TAB SİSTEMİ ---
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
-            document.getElementById('tab-' + tabId).classList.remove('hidden');
-
-            if(tabId === 'listings') renderListings();
-            if(tabId === 'vs-arena') renderVS();
-            if(tabId === 'tournaments') renderTournaments();
-            if(tabId === 'admin-panel') renderAdminPanel();
-            if(tabId === 'home') updateStats();
-        }
-
-        // --- YETKİLENDİRME (AUTH) SİSTEMİ ---
-        function toggleAuthTab(type) {
-            const loginForm = document.getElementById('login-form');
-            const registerForm = document.getElementById('register-form');
-            const btnLogin = document.getElementById('btn-auth-login');
-            const btnRegister = document.getElementById('btn-auth-register');
-
-            if (type === 'login') {
-                loginForm.classList.remove('hidden');
-                registerForm.classList.add('hidden');
-                btnLogin.className = "w-1/2 pb-3 text-white border-b-2 border-white transition";
-                btnRegister.className = "w-1/2 pb-3 text-zinc-500 transition";
-            } else {
-                loginForm.classList.add('hidden');
-                registerForm.classList.remove('hidden');
-                btnLogin.className = "w-1/2 pb-3 text-zinc-500 transition";
-                btnRegister.className = "w-1/2 pb-3 text-white border-b-2 border-white transition";
-            }
-        }
-
-        function handleLogin(e) {
-            e.preventDefault();
-            const userVal = document.getElementById('login-username').value.trim();
-            const passVal = document.getElementById('login-password').value;
-
-            const foundUser = users.find(u => u.username.toLowerCase() === userVal.toLowerCase() && u.password === passVal);
-
-            if (!foundUser) {
-                alert('Kullanıcı adı veya şifre yanlış!');
-                return;
-            }
-
-            if (foundUser.isBanned) {
-                alert('🚫 Hesabınız kurucu Crawzq tarafından yasaklanmıştır!');
-                return;
-            }
-
-            loggedInUser = foundUser;
-            syncDB();
-            updateAuthHeader();
-            document.getElementById('login-form').reset();
-            switchTab('home');
-        }
-
-        function handleRegister(e) {
-            e.preventDefault();
-            const userVal = document.getElementById('register-username').value.trim();
-            const passVal = document.getElementById('register-password').value;
-
-            if (userVal.toLowerCase() === 'crawzq') {
-                alert('Bu kullanıcı adı sistem tarafından korunuyor!');
-                return;
-            }
-
-            const alreadyExists = users.some(u => u.username.toLowerCase() === userVal.toLowerCase());
-            if (alreadyExists) {
-                alert('Bu kullanıcı adı zaten alınmış!');
-                return;
-            }
-
-            const newUser = { username: userVal, password: passVal, isAdmin: false, isBanned: false };
-            users.push(newUser);
-            loggedInUser = newUser;
-            syncDB();
-
-            updateAuthHeader();
-            document.getElementById('register-form').reset();
-            switchTab('home');
-        }
-
-        function handleLogout() {
-            loggedInUser = null;
-            syncDB();
-            updateAuthHeader();
-            switchTab('home');
-        }
-
-        function updateAuthHeader() {
-            const container = document.getElementById('auth-controls');
-            const adminBtn = document.getElementById('admin-nav-btn');
-
-            if (loggedInUser) {
-                container.innerHTML = `
-                    <span class="text-[10px] sm:text-xs font-bold text-zinc-300 uppercase tracking-wider">👋 ${loggedInUser.username}</span>
-                    <button onclick="handleLogout()" class="border border-zinc-700 hover:bg-zinc-900 text-white text-[9px] font-bold uppercase px-3 py-1.5 rounded transition tracking-wider">Çıkış</button>
-                `;
-                if (loggedInUser.username.toLowerCase() === 'crawzq') {
-                    adminBtn.classList.remove('hidden');
-                } else {
-                    adminBtn.classList.add('hidden');
-                }
-            } else {
-                container.innerHTML = `
-                    <button onclick="switchTab('auth'); toggleAuthTab('login');" class="text-zinc-400 hover:text-white text-[10px] font-bold uppercase tracking-widest">Giriş Yap</button>
-                    <button onclick="switchTab('auth'); toggleAuthTab('register');" class="bg-white hover:bg-zinc-200 text-black text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded transition">Kayıt Ol</button>
-                `;
-                adminBtn.classList.add('hidden');
-            }
-        }
-
-        // --- İLAN SİSTEMİ ---
-        function handleCreateListing(e) {
-            e.preventDefault();
-            if (!loggedInUser) {
-                alert('İlan eklemek için giriş yapmalısın!');
-                switchTab('auth');
-                return;
-            }
-
-            const title = document.getElementById('list-title').value.trim();
-            const category = document.getElementById('list-category').value;
-            const price = document.getElementById('list-price').value;
-            const contact = document.getElementById('list-contact').value.trim();
-            const fileInput = document.getElementById('list-image');
-            const defaultImage = 'https://images.unsplash.com/photo-1612287230202-1bf1d85d1bdf?w=500&auto=format&fit=crop&q=60';
-
-            const proceedAndSave = (imgSrc) => {
-                listings.push({ id: Date.now(), title, category, price, contact, owner: loggedInUser.username, image: imgSrc });
-                syncDB();
-                alert('İlanın başarıyla eklendi!');
-                document.getElementById('add-listing-form').reset();
-                renderListings();
-            };
-
-            if (fileInput.files && fileInput.files[0]) {
-                const reader = new FileReader();
-                reader.onload = (evt) => proceedAndSave(evt.target.result);
-                reader.readAsDataURL(fileInput.files[0]);
-            } else {
-                proceedAndSave(defaultImage);
-            }
+            renderListings();
+          }
         }
 
         function renderListings() {
-            const container = document.getElementById('listings-container');
-                        container.innerHTML = '';
-
-            if (listings.length === 0) {
-                container.innerHTML = `<p class="col-span-full text-center text-zinc-500 py-12 text-sm uppercase tracking-wider">Henüz ilan eklenmemiş.</p>`;
-                return;
-            }
-
-            listings.forEach(item => {
-                container.innerHTML += `
-                    <div class="bg-zinc-950 border border-zinc-900 rounded-xl overflow-hidden flex flex-col group">
-                        <img src="${item.image}" alt="hesap" class="h-40 w-full object-cover filter grayscale contrast-125">
-                        <div class="p-4 flex-grow flex flex-col justify-between space-y-4">
-                            <div class="space-y-2">
-                                <div class="flex justify-between items-center">
-                                    <span class="bg-zinc-900 text-zinc-300 text-[9px] font-bold tracking-widest uppercase px-2 py-1 rounded border border-zinc-800">${item.category}</span>
-                                    <span class="text-white font-black text-base">${item.price} TL</span>
-                                </div>
-                                <h3 class="text-white font-bold text-xs leading-tight line-clamp-2">${item.title}</h3>
-                                <p class="text-zinc-500 text-[9px] uppercase tracking-wider">Satıcı: <span class="text-zinc-300 font-bold">${item.owner}</span></p>
-                            </div>
-                            <div class="border-t border-zinc-900 pt-3 flex flex-col space-y-2">
-                                <p class="text-[10px] text-zinc-400"><span class="font-bold text-zinc-300 uppercase tracking-wider">📞</span> ${item.contact}</p>
-                                <a href="https://wa.me/${item.contact.replace(/\s+/g, '')}" target="_blank" class="w-full bg-zinc-900 hover:bg-zinc-800 text-center py-2 rounded text-[10px] font-bold uppercase tracking-wider transition border border-zinc-800 text-white">
-                                    Mesaj Gönder
-                                </a>
-                            </div>
-                        </div>
+          const container = document.getElementById('listings-container');
+          container.innerHTML = '';
+          if (listings.length === 0) {
+            container.innerHTML = `<p class="col-span-full text-center text-zinc-500 py-12 text-sm uppercase tracking-wider">Henüz ilan eklenmemiş.</p>`;
+            return;
+          }
+          listings.forEach(item => {
+            const canDelete = loggedInUser && (loggedInUser.username === item.owner || loggedInUser.isAdmin);
+            const deleteBtn = canDelete ? `
+              <button onclick="deleteListing(${item.id})" class="absolute top-2 right-2 bg-black/70 hover:bg-red-900 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs transition-colors duration-200" title="İlanı sil">
+                <i class="fas fa-trash-alt"></i>
+              </button>` : '';
+            container.innerHTML += `
+              <div class="bg-zinc-950 border border-zinc-900 rounded-xl overflow-hidden flex flex-col group relative">
+                ${deleteBtn}
+                <img src="${item.image}" alt="ilan görseli" class="h-40 w-full object-cover filter grayscale contrast-125" />
+                <div class="p-4 flex-grow flex flex-col justify-between space-y-4">
+                  <div class="space-y-2">
+                    <div class="flex justify-between items-center">
+                      <span class="bg-zinc-900 text-zinc-300 text-[9px] font-bold tracking-widest uppercase px-2 py-1 rounded border border-zinc-800">${item.category}</span>
+                      <span class="text-white font-black text-base">${item.price} TL</span>
                     </div>
-                `;
-            });
+                    <h3 class="text-white font-bold text-xs leading-tight line-clamp-2">${item.title}</h3>
+                    <p class="text-zinc-500 text-[9px] uppercase tracking-wider">Satıcı: <span class="text-zinc-300 font-bold">${item.owner}</span></p>
+                  </div>
+                  <div class="border-t border-zinc-900 pt-3 flex flex-col space-y-2">
+                    <p class="text-[10px] text-zinc-400"><span class="font-bold text-zinc-300 uppercase tracking-wider">📞</span> ${item.contact}</p>
+                    <a href="https://wa.me/${item.contact.replace(/\s+/g, '')}" target="_blank" rel="noopener noreferrer" class="w-full bg-zinc-900 hover:bg-zinc-800 text-center py-2 rounded text-[10px] font-bold uppercase tracking-wider transition-colors duration-200 border border-zinc-800 text-white">
+                      Mesaj Gönder
+                    </a>
+                  </div>
+                </div>
+              </div>
+            `;
+          });
         }
 
-        // --- VS (MEYDAN OKUMA) SİSTEMİ ---
+        // ---------- VS ARENA ----------
         function openVsModal() {
-            if (!loggedInUser) {
-                alert('Meydan okumak için giriş yapmalısın!');
-                switchTab('auth');
-                return;
-            }
-            document.getElementById('vs-modal').classList.remove('hidden');
+          if (!loggedInUser) {
+            alert('Meydan okumak için oturum açmalısınız.');
+            switchTab('auth');
+            return;
+          }
+          document.getElementById('vs-modal').classList.remove('hidden');
         }
 
         function closeVsModal() {
-            document.getElementById('vs-modal').classList.add('hidden');
+          document.getElementById('vs-modal').classList.add('hidden');
+          document.getElementById('vs-details').value = '';
         }
 
         function handleCreateVs() {
-            const details = document.getElementById('vs-details').value.trim();
-            if (!details) return alert('Lütfen kuralları veya şartı girin!');
-
-            vsChallenges.push({ id: Date.now(), challenger: loggedInUser.username, details: details, opponent: null, status: 'Meydan Okunuyor' });
-            syncDB();
-            closeVsModal();
-            document.getElementById('vs-details').value = '';
-            renderVS();
-        }
-
-        function renderVS() {
-            const container = document.getElementById('vs-container');
-            container.innerHTML = '';
-
-            if (vsChallenges.length === 0) {
-                container.innerHTML = `<p class="col-span-full text-center text-zinc-500 py-12 text-sm uppercase tracking-wider">Henüz meydan okuma yok. İlk kılıcı sen çek!</p>`;
-                return;
-            }
-
-            vsChallenges.forEach(vs => {
-                let statusBadge = vs.status === 'Meydan Okunuyor' 
-                    ? `<span class="bg-zinc-900 text-zinc-400 border border-zinc-800 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest">AÇIK DAVET</span>`
-                    : `<span class="bg-white text-black px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest">KABUL EDİLDİ</span>`;
-
-                let actionButtons = '';
-                
-                if (vs.status === 'Meydan Okunuyor') {
-                    if (loggedInUser && vs.challenger === loggedInUser.username) {
-                        // Kendi isteğini silme
-                        actionButtons = `<button onclick="deleteChallenge(${vs.id})" class="bg-red-950 hover:bg-red-900 border border-red-900 text-red-500 font-black px-4 py-2 rounded text-[10px] uppercase tracking-wider transition">İptal Et (Sil)</button>`;
-                    } else if (loggedInUser && vs.challenger !== loggedInUser.username) {
-                        // Başkasına cevap verme
-                        actionButtons = `<button onclick="acceptChallenge(${vs.id})" class="bg-white hover:bg-zinc-200 text-black font-black px-4 py-2 rounded text-[10px] uppercase tracking-wider transition">Cevap Ver (Kabul Et)</button>`;
-                    } else if (!loggedInUser) {
-                        actionButtons = `<span class="text-[9px] text-zinc-600 uppercase tracking-wider">Cevap vermek için giriş yap</span>`;
-                    }
-                } else {
-                    actionButtons = `<div class="text-[10px] uppercase tracking-wider font-black text-zinc-300">⚔️ ${vs.challenger} <span class="text-white">vs</span> ${vs.opponent}</div>`;
-                }
-
-                container.innerHTML += `
-                    <div class="bg-zinc-950 border border-zinc-900 p-5 rounded-xl space-y-4 flex flex-col justify-between">
-                        <div class="flex justify-between items-start">
-                            <div>
-                                <p class="text-[9px] text-zinc-600 uppercase tracking-widest font-bold">Meydan Okuyan</p>
-                                <h4 class="text-sm font-black text-white tracking-wide uppercase">${vs.challenger}</h4>
-                            </div>
-                            ${statusBadge}
-                        </div>
-                        <p class="bg-black p-3 rounded text-zinc-300 border border-zinc-900 text-xs italic">"${vs.details}"</p>
-                        <div class="flex justify-between items-center pt-2">
-                            ${actionButtons}
-                        </div>
-                    </div>
-                `;
-            });
+          const details = document.getElementById('vs-details').value.trim();
+          if (!details) return alert('Lütfen kuralları veya şartları girin.');
+          vsChallenges.push({ id: Date.now(), challenger: loggedInUser.username, details, opponent: null, status: 'Meydan Okunuyor' });
+          syncDB();
+          closeVsModal();
+          renderVS();
         }
 
         function deleteChallenge(id) {
-            if (confirm('Meydan okumanı silmek istediğine emin misin?')) {
-                vsChallenges = vsChallenges.filter(v => v.id !== id);
-                syncDB();
-                renderVS();
-            }
+          if (confirm('Meydan okumayı iptal etmek istediğinize emin misiniz?')) {
+            vsChallenges = vsChallenges.filter(v => v.id !== id);
+            syncDB();
+            renderVS();
+          }
         }
 
         function acceptChallenge(id) {
-            const vsIdx = vsChallenges.findIndex(v => v.id === id);
-            if (vsIdx !== -1) {
-                vsChallenges[vsIdx].opponent = loggedInUser.username;
-                vsChallenges[vsIdx].status = 'Kabul Edildi';
-                syncDB();
-                renderVS();
-            }
+          const vsIdx = vsChallenges.findIndex(v => v.id === id);
+          if (vsIdx !== -1) {
+            vsChallenges[vsIdx].opponent = loggedInUser.username;
+            vsChallenges[vsIdx].status = 'Kabul Edildi';
+            syncDB();
+            renderVS();
+          }
         }
 
-        // --- TURNUVA SİSTEMİ ---
-        function handleCreateTournament(e) {
-            e.preventDefault();
-            const title = document.getElementById('tour-title').value.trim();
-            const type = document.getElementById('tour-type').value;
-            const details = document.getElementById('tour-details').value.trim();
+        function renderVS() {
+          const container = document.getElementById('vs-container');
+          container.innerHTML = '';
+          if (vsChallenges.length === 0) {
+            container.innerHTML = `<p class="text-center text-zinc-500 py-12 text-sm uppercase tracking-wider">Henüz meydan okuma yok. İlk adımı siz atın!</p>`;
+            return;
+          }
+          vsChallenges.forEach(vs => {
+            const statusBadge = vs.status === 'Meydan Okunuyor'
+              ? '<span class="bg-zinc-900 text-zinc-400 border border-zinc-800 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest">AÇIK DAVET</span>'
+              : '<span class="bg-white text-black px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest">KABUL EDİLDİ</span>';
 
-            tournaments.push({ title, type, details });
-            syncDB();
-            alert('Turnuva başarıyla oluşturuldu!');
-            e.target.reset();
-            switchTab('tournaments');
+            let actionHtml = '';
+            if (vs.status === 'Meydan Okunuyor') {
+              if (loggedInUser && vs.challenger === loggedInUser.username) {
+                actionHtml = `<button onclick="deleteChallenge(${vs.id})" class="bg-red-950 hover:bg-red-900 border border-red-900 text-red-400 font-black px-4 py-2 rounded text-[10px] uppercase tracking-wider transition-colors duration-200">İptal Et</button>`;
+              } else if (loggedInUser && vs.challenger !== loggedInUser.username) {
+                actionHtml = `<button onclick="acceptChallenge(${vs.id})" class="bg-white hover:bg-zinc-200 text-black font-black px-4 py-2 rounded text-[10px] uppercase tracking-wider transition-colors duration-200">Kabul Et</button>`;
+              } else if (!loggedInUser) {
+                actionHtml = `<span class="text-[9px] text-zinc-600 uppercase tracking-wider">Cevap vermek için giriş yapın</span>`;
+              }
+            } else {
+              actionHtml = `<div class="text-[10px] uppercase tracking-wider font-black text-zinc-300">⚔️ ${vs.challenger} <span class="text-white">vs</span> ${vs.opponent}</div>`;
+            }
+
+            container.innerHTML += `
+              <div class="bg-zinc-950 border border-zinc-900 p-5 rounded-xl space-y-4">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <p class="text-[9px] text-zinc-600 uppercase tracking-widest font-bold">Meydan Okuyan</p>
+                    <h4 class="text-sm font-black text-white tracking-wide uppercase">${vs.challenger}</h4>
+                  </div>
+                  ${statusBadge}
+                </div>
+                <p class="bg-black p-3 rounded text-zinc-300 border border-zinc-900 text-xs italic">"${vs.details}"</p>
+                <div class="flex justify-between items-center pt-2">${actionHtml}</div>
+              </div>
+            `;
+          });
+        }
+
+        // ---------- TURNUVALAR ----------
+        function handleCreateTournament(e) {
+          e.preventDefault();
+          const title = document.getElementById('tour-title').value.trim();
+          const type = document.getElementById('tour-type').value;
+          const details = document.getElementById('tour-details').value.trim();
+          tournaments.push({ title, type, details });
+          syncDB();
+          alert('Turnuva başarıyla oluşturuldu.');
+          e.target.reset();
+          switchTab('tournaments');
         }
 
         function renderTournaments() {
-            const container = document.getElementById('tournaments-container');
-            container.innerHTML = '';
-
-            if (tournaments.length === 0) {
-                container.innerHTML = `<p class="col-span-full text-center text-zinc-500 py-12 text-sm uppercase tracking-wider">Şu an aktif bir turnuva bulunmuyor.</p>`;
-                return;
-            }
-
-            tournaments.forEach(t => {
-                const tourType = t.type ? t.type : 'Genel';
-                container.innerHTML += `
-                    <div class="bg-zinc-950 border border-zinc-900 rounded-xl p-5 space-y-4">
-                        <div class="flex justify-between items-center">
-                            <div class="flex items-center space-x-2">
-                                <span class="bg-zinc-800 text-white border border-zinc-700 px-2 py-1 rounded text-[9px] font-black uppercase tracking-wider">${tourType}</span>
-                                <h3 class="text-sm font-black text-white uppercase tracking-wider">${t.title}</h3>
-                            </div>
-                            <span class="bg-white text-black px-2 py-1 rounded text-[8px] font-black tracking-widest uppercase">KAYIT AÇIK</span>
-                        </div>
-                        <p class="text-zinc-400 text-[11px] whitespace-pre-line leading-relaxed">${t.details}</p>
-                        <div class="border-t border-zinc-900 pt-3 flex justify-between items-center text-[9px] uppercase tracking-wider">
-                            <span class="text-zinc-600 font-bold">Düzenleyen: Crawzq</span>
-                            <button onclick="alert('Turnuvaya katılım isteğiniz Crawzq\\'e iletildi!')" class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-white font-bold px-4 py-2 rounded transition">Katıl</button>
-                        </div>
-                    </div>
-                `;
-            });
+          const container = document.getElementById('tournaments-container');
+          container.innerHTML = '';
+          if (tournaments.length === 0) {
+            container.innerHTML = `<p class="text-center text-zinc-500 py-12 text-sm uppercase tracking-wider">Şu an aktif bir turnuva bulunmuyor.</p>`;
+            return;
+          }
+          tournaments.forEach(t => {
+            const tourType = t.type || 'Genel';
+            container.innerHTML += `
+              <div class="bg-zinc-950 border border-zinc-900 rounded-xl p-5 space-y-4">
+                <div class="flex justify-between items-center flex-wrap gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="bg-zinc-800 text-white border border-zinc-700 px-2 py-1 rounded text-[9px] font-black uppercase tracking-wider">${tourType}</span>
+                    <h3 class="text-sm font-black text-white uppercase tracking-wider">${t.title}</h3>
+                  </div>
+                  <span class="bg-white text-black px-2 py-1 rounded text-[8px] font-black tracking-widest uppercase">KAYIT AÇIK</span>
+                </div>
+                <p class="text-zinc-400 text-[11px] whitespace-pre-line leading-relaxed">${t.details}</p>
+                <div class="border-t border-zinc-900 pt-3 flex justify-between items-center text-[9px] uppercase tracking-wider">
+                  <span class="text-zinc-600 font-bold">Düzenleyen: Crawzq</span>
+                  <button onclick="alert('Turnuvaya katılım isteğiniz iletildi.')" class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-white font-bold px-4 py-2 rounded transition-colors duration-200">Katıl</button>
+                </div>
+              </div>
+            `;
+          });
         }
 
-        // --- ADMIN PANEL ---
+        // ---------- ADMIN PANEL ----------
         function renderAdminPanel() {
-            const table = document.getElementById('admin-users-table');
-            table.innerHTML = '';
-
-            users.forEach(user => {
-                if(user.username.toLowerCase() === 'crawzq') return;
-
-                const statusText = user.isBanned 
-                    ? `<span class="text-white bg-zinc-900 px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider">BANLI</span>` 
-                    : `<span class="text-black bg-white px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider">AKTİF</span>`;
-
-                const btnText = user.isBanned ? 'Yasağı Kaldır' : 'Yasakla';
-                const btnColor = user.isBanned 
-                    ? 'bg-white hover:bg-zinc-200 text-black' 
-                    : 'bg-zinc-900 hover:bg-zinc-800 text-white border border-zinc-800';
-
-                table.innerHTML += `
-                    <tr class="border-b border-zinc-900 hover:bg-zinc-900/10 transition">
-                        <td class="px-4 py-3 font-bold text-zinc-300 uppercase tracking-wider">${user.username}</td>
-                        <td class="px-4 py-3">${statusText}</td>
-                        <td class="px-4 py-3 text-right">
-                            <button onclick="toggleUserBan('${user.username}')" class="${btnColor} text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded transition">
-                                ${btnText}
-                            </button>
-                        </td>
-                    </tr>
-                `;
-            });
+          const table = document.getElementById('admin-users-table');
+          table.innerHTML = '';
+          users.forEach(user => {
+            if (user.username.toLowerCase() === 'crawzq') return;
+            const statusHtml = user.isBanned
+              ? '<span class="text-white bg-zinc-900 px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider">BANLI</span>'
+              : '<span class="text-black bg-white px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider">AKTİF</span>';
+            const btnText = user.isBanned ? 'Yasağı Kaldır' : 'Yasakla';
+            const btnClass = user.isBanned
+              ? 'bg-white hover:bg-zinc-200 text-black'
+              : 'bg-zinc-900 hover:bg-zinc-800 text-white border border-zinc-800';
+            table.innerHTML += `
+              <tr class="border-b border-zinc-900 hover:bg-zinc-900/10 transition-colors duration-150">
+                <td class="px-4 py-3 font-bold text-zinc-300 uppercase tracking-wider">${user.username}</td>
+                <td class="px-4 py-3">${statusHtml}</td>
+                <td class="px-4 py-3 text-right">
+                  <button onclick="toggleUserBan('${user.username}')" class="${btnClass} text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded transition-colors duration-200">${btnText}</button>
+                </td>
+              </tr>
+            `;
+          });
         }
 
         function toggleUserBan(username) {
-            const userIdx = users.findIndex(u => u.username.toLowerCase() === username.toLowerCase());
-            if (userIdx !== -1) {
-                users[userIdx].isBanned = !users[userIdx].isBanned;
-                syncDB();
-                renderAdminPanel();
-            }
+          const userIdx = users.findIndex(u => u.username.toLowerCase() === username.toLowerCase());
+          if (userIdx !== -1) {
+            users[userIdx].isBanned = !users[userIdx].isBanned;
+            syncDB();
+            renderAdminPanel();
+          }
         }
 
         function updateStats() {
-            document.getElementById('stat-users').innerText = users.length;
-            document.getElementById('stat-listings').innerText = listings.length;
-            document.getElementById('stat-tournaments').innerText = tournaments.length;
+          document.getElementById('stat-users').innerText = users.length;
+          document.getElementById('stat-listings').innerText = listings.length;
+          document.getElementById('stat-tournaments').innerText = tournaments.length;
         }
 
-        // --- BAŞLANGIÇ ÇALIŞTIRMALARI ---
+        // Global erişim için window'a atama
+        window.switchTab = switchTab;
+        window.toggleAuthTab = toggleAuthTab;
+        window.handleLogin = handleLogin;
+        window.handleRegister = handleRegister;
+        window.handleLogout = handleLogout;
+        window.handleCreateListing = handleCreateListing;
+        window.deleteListing = deleteListing;
+        window.openVsModal = openVsModal;
+        window.closeVsModal = closeVsModal;
+        window.handleCreateVs = handleCreateVs;
+        window.deleteChallenge = deleteChallenge;
+        window.acceptChallenge = acceptChallenge;
+        window.handleCreateTournament = handleCreateTournament;
+        window.toggleUserBan = toggleUserBan;
+
+        // ---------- BAŞLANGIÇ ----------
         updateAuthHeader();
         updateStats();
         switchTab('home');
+      })();
     </script>
-</body>
+  </body>
 </html>
-
-
- 
